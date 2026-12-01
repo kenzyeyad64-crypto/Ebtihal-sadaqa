@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="صدقة جارية عن روح ابتهال شاذلي — ادعُ ل{ه} بالرحمة والمغفرة وشارك في الأجر">
-<meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:locale:alternate" content="en_US"><meta property="og:image" content="og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="صدقة جارية عن روح ابتهال شاذلي (1996 – 2026) — ادعُ لها بالرحمة والمغفرة وشارك في الأجر">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:locale:alternate" content="en_US"><meta property="og:url" content="https://kenzyeyad64-crypto.github.io/Ebtihal-sadaqa/"><link rel="canonical" href="https://kenzyeyad64-crypto.github.io/Ebtihal-sadaqa/"><meta property="og:image" content="https://kenzyeyad64-crypto.github.io/Ebtihal-sadaqa/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="صدقة جارية عن روح ابتهال شاذلي">
 <meta property="og:description" content="شارك في الأجر وادعُ لها 🤍">
 <meta name="theme-color" content="#0f2b22">
@@ -352,6 +352,7 @@ body{position:relative}
   <h3>رسالة من العائلة (اختياري)</h3><textarea id="ap-note" maxlength="400" rows="3"></textarea>
   <h3>الأقسام الظاهرة للزوار</h3><div id="ap-sec" class="chkg"></div>
   <h3>صور إضافية (رابط أو اسم ملف في كل سطر)</h3><textarea id="ap-photos" dir="ltr" rows="3"></textarea>
+  <h3>أدعية إضافية تظهر في قسم الأدعية (كل دعاء في سطر مستقل)</h3><textarea id="ap-duas" rows="4" maxlength="3000" placeholder="اللهم ..."></textarea>
   <div class="apbtns"><button class="done-btn" id="ap-save">حفظ ونشر للجميع</button><button class="ghost2" id="ap-cancel">إلغاء</button><button class="ghost2" id="ap-reset">استعادة الافتراضي</button><button class="ghost2" id="ap-out">خروج من الإدارة</button></div>
 </div>
 
@@ -367,8 +368,9 @@ body{position:relative}
     deathYear:'2026',       /* سنة الوفاة، مثال: '2026' */
     deathDate:'2026-11-23',       /* تاريخ الوفاة بصيغة YYYY-MM-DD، مثال: '2026-11-23' */
     commentsUrl:'',           /* رابط خدمة الدعوات (Google Apps Script) — انظر ملف الإعداد */
-    siteUrl:'',               /* رابط الموقع بعد النشر (اختياري) */
+    siteUrl:'https://kenzyeyad64-crypto.github.io/Ebtihal-sadaqa/',               /* رابط الموقع بعد النشر (اختياري) */
     counterKey:'',            /* اتركه فارغاً: يُشتق من رابط الموقع تلقائياً */
+    extraDuas:[],             /* أدعية إضافية ثابتة، مثال: ['اللهم ...','اللهم ...'] */
     photos:[]                 /* أسماء الصور المرفوعة بجانب index.html، مثال: ['1.jpg','2.jpg'] */
   };
   /* ======================================== */
@@ -434,6 +436,7 @@ body{position:relative}
   /* ---------- photos ---------- */
   function safeUrl(u){u=String(u||'').trim();if(!u||u.length>600)return '';if(/^https:\/\/[^\s"'()\\]+$/i.test(u))return u;if(/^[\w\-.\/%]+$/.test(u)&&u.indexOf('..')<0)return u;return ''}
   function allPhotos(){return (CONFIG.photos||[]).concat(CUR.photos||[]).map(safeUrl).filter(Boolean)}
+  function buildDuas(){var g=document.querySelector('#d .grid');if(!g)return;qa('.xdua',g).forEach(function(e){e.remove()});(CONFIG.extraDuas||[]).concat(CUR.duas||[]).forEach(function(t){t=String(t||'').trim();if(!t)return;var c=document.createElement('div');c.className='card xdua';var p=document.createElement('p');p.className='q';p.textContent=t;c.appendChild(p);g.appendChild(c)})}
   function buildGallery(){var box=$('gal');box.innerHTML='';allPhotos().forEach(function(s){var i=document.createElement('img');i.src=s;i.alt='';i.loading='lazy';box.appendChild(i)})}
   var SECS=[['h','القلوب','Hearts'],['r','عدّاد الأيام','Days counter'],['d','الأدعية','Prayers'],['c','الدعوات','Messages'],['g','الصور','Photos'],['q','القرآن','Quran'],['t','التسبيح','Dhikr'],['w','كيف تشارك','How to share']];
   function applyVis(){var H=CUR.hide||[],adm=!!admin;
@@ -443,7 +446,7 @@ body{position:relative}
     var u=safeUrl(d.bgUrl);root.classList.toggle('has-bg',!!u);root.style.setProperty('--bgimg',u?'url("'+u+'")':'none');
     var dm=(d.bgDim==null||isNaN(d.bgDim))?55:Math.max(0,Math.min(90,d.bgDim));root.style.setProperty('--dim',dm/100);$('bgl').classList.toggle('abs',d.bgFixed===false);
     var bn=$('banner');bn.textContent=d.banner||'';bn.hidden=!d.banner;var fn=$('fnote');fn.textContent=d.note||'';fn.hidden=!d.note;
-    applyVis();buildGallery();if(!preview&&!themeManual)setT(d.theme||'auto')}
+    applyVis();buildGallery();buildDuas();if(!preview&&!themeManual)setT(d.theme||'auto')}
   /* ---------- dates, years, since-counter ---------- */
   var WA=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],WE=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   var MA=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],ME=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -555,13 +558,14 @@ body{position:relative}
   /* ---------- admin panel ---------- */
   function readPanel(){var d={theme:$('ap-theme').value,bgUrl:$('ap-bg').value.trim(),bgFixed:$('ap-fixed').checked,bgDim:parseInt($('ap-dim').value,10),banner:$('ap-banner').value.trim(),note:$('ap-note').value.trim(),
       hide:qa('#ap-sec input').filter(function(c){return !c.checked}).map(function(c){return c.dataset.id}),
-      photos:$('ap-photos').value.split('\n').map(function(x){return x.trim()}).filter(Boolean)};
+      photos:$('ap-photos').value.split('\n').map(function(x){return x.trim()}).filter(Boolean),
+      duas:$('ap-duas').value.split('\n').map(function(x){return x.trim()}).filter(Boolean)};
     $('ap-dimv').textContent=d.bgDim+'%';applySettings(d,true);return d}
   function fillPanel(d){$('ap-theme').value=d.theme||'auto';$('ap-bg').value=d.bgUrl||'';$('ap-fixed').checked=d.bgFixed!==false;var dm=d.bgDim==null?55:d.bgDim;$('ap-dim').value=dm;$('ap-dimv').textContent=dm+'%';
-    $('ap-banner').value=d.banner||'';$('ap-note').value=d.note||'';$('ap-photos').value=(d.photos||[]).join('\n');
+    $('ap-banner').value=d.banner||'';$('ap-note').value=d.note||'';$('ap-photos').value=(d.photos||[]).join('\n');$('ap-duas').value=(d.duas||[]).join('\n');
     var box=$('ap-sec');box.innerHTML='';SECS.forEach(function(x){var l=document.createElement('label');l.className='chk';var c=document.createElement('input');c.type='checkbox';c.dataset.id=x[0];c.checked=(d.hide||[]).indexOf(x[0])<0;c.onchange=readPanel;l.appendChild(c);l.appendChild(document.createTextNode(' '+x[1]));box.appendChild(l)})}
   function openPanel(){fillPanel(S);open('s3')}
-  ['ap-bg','ap-banner','ap-note','ap-photos'].forEach(function(id){$(id).oninput=readPanel});['ap-fixed','ap-dim','ap-theme'].forEach(function(id){$(id).onchange=readPanel});$('ap-dim').oninput=readPanel;
+  ['ap-bg','ap-banner','ap-note','ap-photos','ap-duas'].forEach(function(id){$(id).oninput=readPanel});['ap-fixed','ap-dim','ap-theme'].forEach(function(id){$(id).onchange=readPanel});$('ap-dim').oninput=readPanel;
   $('apb').onclick=openPanel;$('ap-cancel').onclick=closeAll;
   $('ap-reset').onclick=function(){fillPanel({});readPanel()};
   $('ap-out').onclick=function(){admin='';ls('ib-adm','');$('apb').hidden=true;closeAll();applyVis();renderComments();toast('تم الخروج من وضع الإدارة')};

@@ -70,6 +70,7 @@ function cleanSettings_(x) {
   out.banner = clean_(x.banner, 200, false);
   out.note = clean_(x.note, 400, true);
   out.hide = (Array.isArray(x.hide) ? x.hide : []).filter(function (h) { return SECTIONS.indexOf(h) > -1; });
+  out.duas = (Array.isArray(x.duas) ? x.duas : []).map(function (d) { return clean_(d, 300, true); }).filter(function (d) { return d; }).slice(0, 20);
   out.photos = (Array.isArray(x.photos) ? x.photos : []).slice(0, 30).map(safeUrl_).filter(function (p) { return p; });
   return out;
 }
