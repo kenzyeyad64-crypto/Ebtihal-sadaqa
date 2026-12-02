@@ -587,6 +587,7 @@ body{position:relative}
   curF=ls('ib-f')||fonts[0][0];
   buildSheets();setT(curT);setF(curF);setS(parseFloat(ls('ib-s'))||1);
   setLang(LANG);initComments();applySettings(S);loadSettings();
+  if(CU&&/(^|[?&#])admin($|[&#])/.test(location.search+location.hash)){setTimeout(function(){if(admin)openPanel();else $('adm').click()},500)}
 
   /* ---------- header, scroll-spy, reveal ---------- */
   function onS(){$('hdr').classList.toggle('sc',window.scrollY>30)}onS();addEventListener('scroll',onS,{passive:true});
